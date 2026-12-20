@@ -11,7 +11,10 @@ const translations = {
   ru: ['Поддержите|мои открытые|проекты','Я LRolinx. Создаю программы для компьютера и экспериментирую с играми. Если мой код вам помог, можете угостить меня кофе.','Поддержать на Patreon','мес.','WeChat','Отсканируйте код в WeChat или откройте сохранённое изображение.','Сохранить код','Спасибо за добровольную поддержку!','Светлая','Как в системе','Тёмная','Тема','Исходная яркость','Язык']
 };
 const selector = document.querySelector('#lang');
-const follow = selector.options[0];
+const menu = document.querySelector('#languages');
+const choices = [...menu.querySelectorAll('button')];
+const follow = choices[0];
+const languageName = code => choices.find(b=>b.dataset.lang===code)?.textContent;
 const altNodes = [...document.querySelectorAll('[data-en]')];
 const english = altNodes.map(n=>n.innerHTML);
 function detect(){
@@ -22,10 +25,10 @@ function detect(){
   }
   return 'en';
 }
-selector.value=preference('lang','auto');
-if(!selector.value)selector.value='auto';
+let selected=preference('lang','auto');
+if(!languageName(selected))selected='auto';
 function localize(){
-  const lang=selector.value==='auto'?detect():selector.value;
+  const lang=selected==='auto'?detect():selected;
   root.lang=lang;
   const t=translations[lang];
   const zh=lang==='zh-CN';
@@ -43,13 +46,47 @@ function localize(){
   document.title=zh?'支持 LRolinx':t?'LRolinx · '+t[0].replaceAll('|',' '):'Sponsor LRolinx';
   const labels=t?t.slice(8):zh?['亮色','跟随系统','暗色','外观','原始亮度','语言']:['Light','System','Dark','Theme','Original brightness','Language'];
   follow.textContent=labels[1];
-  selector.setAttribute('aria-label',labels[5]);
+  const current=languageName(lang);
+  selector.querySelector('span').textContent=current;
+  selector.title=labels[5]+' · '+current;
+  selector.setAttribute('aria-label',selector.title);
+  menu.setAttribute('aria-label',labels[5]);
+  choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===selected));
   document.querySelector('.modes').setAttribute('aria-label',labels[3]);
   buttons.forEach((b,i)=>{b.title=labels[i];b.setAttribute('aria-label',labels[i])});
   qr.title=(zh?'微信赞赏码':'WeChat')+' · '+labels[4];
   qr.setAttribute('aria-label',qr.title);
   document.querySelector('.eyebrow').textContent='GITHUB / LROLINX';
 }
-selector.onchange=()=>{save('lang',selector.value);localize()};
+function toggleMenu(open,restore=false){
+  menu.hidden=!open;
+  selector.setAttribute('aria-expanded',String(open));
+  if(open)menu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  if(restore)selector.focus({preventScroll:true});
+}
+selector.onclick=()=>toggleMenu(menu.hidden);
+for(const b of choices){
+  if(b!==follow)b.lang=b.dataset.lang;
+  b.onclick=()=>{
+    selected=b.dataset.lang;
+    save('lang',selected);
+    localize();
+    toggleMenu(false,true);
+  };
+}
+const languageBox=selector.parentElement;
+languageBox.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!menu.hidden){e.preventDefault();toggleMenu(false,true);return}
+  const step={ArrowDown:1,ArrowUp:-1,ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  if(menu.hidden){toggleMenu(true);return}
+  choices[(choices.indexOf(e.target)+step+choices.length)%choices.length].focus();
+});
+function dismiss(e){
+  if(!menu.hidden&&!languageBox.contains(e.target))toggleMenu(false);
+}
+document.addEventListener('pointerdown',dismiss);
+document.addEventListener('focusin',dismiss);
 window.addEventListener('languagechange',localize);
 localize();

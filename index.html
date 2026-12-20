@@ -18,7 +18,7 @@ function theme() {
 theme();
 root.lang = navigator.language.startsWith('zh') ? 'zh-CN' : 'en';
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
@@ -26,21 +26,25 @@ root.lang = navigator.language.startsWith('zh') ? 'zh-CN' : 'en';
 <a class="brand" href="https://github.com/LRolinx">
 <svg viewBox="0 0 13 12" class="heart" aria-hidden="true"><path fill="#ba5841" d="M1 2h11v5h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1z"/><path fill="#ff8664" d="M0 2h1V1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-2v1H9v1H8v1H7v1H6V9H5V8H4V7H3V6H1V5H0z"/><path fill="#fff4c3" d="M2 2h2v1H3v1H2z"/></svg>LRolinx</a>
 <div class="controls">
-<label class="language">
+<div class="language">
+<button id="lang" aria-expanded="false" aria-controls="languages">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-<select id="lang" aria-label="语言">
-<option value="auto">跟随系统</option>
-<option value="zh-CN">简体中文</option>
-<option value="zh-TW">繁體中文</option>
-<option value="en">English</option>
-<option value="ja">日本語</option>
-<option value="ko">한국어</option>
-<option value="es">Español</option>
-<option value="fr">Français</option>
-<option value="de">Deutsch</option>
-<option value="pt">Português</option>
-<option value="ru">Русский</option>
-</select></label>
+<span></span>
+<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div id="languages" role="group" hidden>
+<button data-lang="auto">跟随系统</button>
+<button data-lang="zh-CN">简体中文</button>
+<button data-lang="zh-TW">繁體中文</button>
+<button data-lang="en">English</button>
+<button data-lang="ja">日本語</button>
+<button data-lang="ko">한국어</button>
+<button data-lang="es">Español</button>
+<button data-lang="fr">Français</button>
+<button data-lang="de">Deutsch</button>
+<button data-lang="pt">Português</button>
+<button data-lang="ru">Русский</button>
+</div></div>
 <div class="modes" role="group">
 <button data-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <button data-mode="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></button>
@@ -92,6 +96,6 @@ qr.onclick=()=>qr.setAttribute('aria-pressed',qr.getAttribute('aria-pressed')!==
 system.addEventListener('change',repaint);
 repaint();
 </script>
-<script src="languages.js"></script>
+<script src="languages.js?v=2"></script>
 </body>
 </html>
