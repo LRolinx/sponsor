@@ -17,6 +17,10 @@ main{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:7%;padd
 h1{font-size:clamp(40px,5vw,64px);line-height:1.18;letter-spacing:-.05em;margin:24px 0}
 em{font-style:normal;background:linear-gradient(transparent 72%,#ffda74 72%)}
 p{color:#52594e;max-width:405px;font-size:17px}
+.patreon{display:inline-flex;align-items:center;gap:14px;margin-top:8px;border-radius:14px;background:#20251f;color:white;padding:13px 20px;font-weight:650}
+.patreon:hover{background:#374536;text-decoration:none}
+.patreon small{display:block;color:#ffda74;font-weight:500}
+.patreon b{font-size:24px;color:#ffda74}
 nav{justify-content:start;flex-wrap:wrap;margin-top:28px;font:14px monospace}
 nav a{border-bottom:1px solid}
 article{text-align:center;background:#20251f;color:white;border-radius:30px;padding:26px 8%;box-shadow:7px 8px #e9bd46}
@@ -37,6 +41,10 @@ svg{width:88px;display:block}
 <h1 data-en>Support my<br><em>open source work</em></h1>
 <p data-zh>我是 LRolinx，喜欢写桌面工具，也做游戏实验。如果我的代码帮到了你，欢迎请我喝杯咖啡。</p>
 <p data-en>I'm LRolinx. I build desktop tools and experiment with games. If my code helped you, you can buy me a coffee.</p>
+<a class="patreon" href="https://www.patreon.com/c/LRolinx">
+<span data-zh>在 Patreon 按月赞助<small>每月 1、5 或 10 美元</small></span>
+<span data-en>Support on Patreon<small>$1, $5 or $10 USD per month</small></span>
+<b aria-hidden="true">↗</b></a>
 <nav><a href="https://github.com/LRolinx/2D-RTS">2D-RTS ↗</a><a href="https://github.com/LRolinx/ets2-head-track">ets2-head-track ↗</a></nav>
 </section>
 <article>
