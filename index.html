@@ -16,7 +16,7 @@ function theme() {
   root.dataset.theme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
 }
 theme();
-root.lang = preference('lang',navigator.language.startsWith('zh') ? 'zh-CN' : 'en');
+root.lang = navigator.language.startsWith('zh') ? 'zh-CN' : 'en';
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -26,7 +26,21 @@ root.lang = preference('lang',navigator.language.startsWith('zh') ? 'zh-CN' : 'e
 <a class="brand" href="https://github.com/LRolinx">
 <svg viewBox="0 0 13 12" class="heart" aria-hidden="true"><path fill="#ba5841" d="M1 2h11v5h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1z"/><path fill="#ff8664" d="M0 2h1V1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-2v1H9v1H8v1H7v1H6V9H5V8H4V7H3V6H1V5H0z"/><path fill="#fff4c3" d="M2 2h2v1H3v1H2z"/></svg>LRolinx</a>
 <div class="controls">
-<button id="lang" type="button">English</button>
+<label class="language">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+<select id="lang" aria-label="语言">
+<option value="auto">跟随系统</option>
+<option value="zh-CN">简体中文</option>
+<option value="zh-TW">繁體中文</option>
+<option value="en">English</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="pt">Português</option>
+<option value="ru">Русский</option>
+</select></label>
 <div class="modes" role="group">
 <button data-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <button data-mode="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></button>
@@ -35,7 +49,7 @@ root.lang = preference('lang',navigator.language.startsWith('zh') ? 'zh-CN' : 'e
 </header>
 <main>
 <section>
-<div class="eyebrow"><i></i> OPEN SOURCE DEV</div>
+<div class="eyebrow"><i></i> GITHUB / LROLINX</div>
 <h1 data-zh>支持我的<br><em>开源项目</em></h1>
 <h1 data-en>Support my<br><em>open source</em><br>projects</h1>
 <p data-zh>我是 LRolinx，喜欢写桌面工具，也做游戏实验。<br>如果我的代码帮到了你，欢迎请我喝杯咖啡。</p>
@@ -57,24 +71,14 @@ root.lang = preference('lang',navigator.language.startsWith('zh') ? 'zh-CN' : 'e
 <footer><span data-zh>谢谢你的支持，赞助完全自愿。</span><span data-en>Thanks for your support. Giving is optional.</span><a href="https://github.com/LRolinx?tab=repositories">GitHub ↗</a></footer>
 <script src="scene.js"></script>
 <script>
-const langButton = document.querySelector('#lang');
+
 const qr = document.querySelector('.qr');
 const buttons = document.querySelectorAll('[data-mode]');
 function save(key,value) {
   try { localStorage.setItem('lr-'+key,value) } catch {}
 }
 function sync() {
-  const en = root.lang === 'en';
-  document.title = en ? 'Sponsor LRolinx' : '支持 LRolinx';
-  langButton.textContent = en ? '中文' : 'English';
-  document.querySelector('.modes').setAttribute('aria-label',en?'Theme':'外观');
-  buttons.forEach((b,i)=>{
-    b.title = (en?['Light','System','Dark']:['亮色','跟随系统','暗色'])[i];
-    b.setAttribute('aria-label',b.title);
-    b.setAttribute('aria-pressed',b.dataset.mode===mode);
-  });
-  qr.title = en?'WeChat code · original brightness':'微信赞赏码 · 原始亮度';
-  qr.setAttribute('aria-label',qr.title);
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
 }
 function repaint(){
   theme();
@@ -84,10 +88,10 @@ function repaint(){
   draw();
 }
 buttons.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;save('theme',mode);repaint()});
-langButton.onclick=()=>{root.lang=root.lang==='en'?'zh-CN':'en';save('lang',root.lang);sync()};
 qr.onclick=()=>qr.setAttribute('aria-pressed',qr.getAttribute('aria-pressed')!=='true');
 system.addEventListener('change',repaint);
 repaint();
 </script>
+<script src="languages.js"></script>
 </body>
 </html>
