@@ -1,68 +1,93 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>支持 LRolinx · Sponsor</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f6ee;color:#20251f;font:16px/1.7 system-ui,sans-serif}
-main,header,footer{width:min(970px,88%);margin:auto}
-header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header,footer{padding:24px 0}
-header{border-bottom:1px solid #d9d9cd;font:bold 20px monospace}
-a,button{color:inherit;text-decoration:none}
-button{cursor:pointer;border:1px solid #cccdbf;border-radius:22px;background:none;padding:8px 16px}
-a:hover,button:hover{text-decoration:underline}
-main{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:7%;padding:65px 0;min-height:calc(100svh - 165px)}
-h1{font-size:clamp(40px,5vw,64px);line-height:1.18;letter-spacing:-.05em;margin:24px 0}
-em{font-style:normal;background:linear-gradient(transparent 72%,#ffda74 72%)}
-p{color:#52594e;max-width:405px;font-size:17px}
-.patreon{display:inline-flex;align-items:center;gap:14px;margin-top:8px;border-radius:14px;background:#20251f;color:white;padding:13px 20px;font-weight:650}
-.patreon:hover{background:#374536;text-decoration:none}
-.patreon small{display:block;color:#ffda74;font-weight:500}
-.patreon b{font-size:24px;color:#ffda74}
-nav{justify-content:start;flex-wrap:wrap;margin-top:28px;font:14px monospace}
-nav a{border-bottom:1px solid}
-article{text-align:center;background:#20251f;color:white;border-radius:30px;padding:26px 8%;box-shadow:7px 8px #e9bd46}
-figure{overflow:hidden;width:90%;margin:18px auto;background:white;border-radius:14px;aspect-ratio:1}
-img{display:block;width:225%;margin:-39.84% 0 0 -62.5%}
-article a{display:block;background:#ffda74;color:#20251f;padding:10px;border-radius:12px;font-weight:650;margin-top:16px}
-small{color:#d6d9d3}
-footer{border-top:1px solid #d9d9cd;font-size:14px}
-svg{width:88px;display:block}
-:lang(en) [data-zh],html[lang=zh-CN] [data-en]{display:none}
-@media(max-width:740px){main{display:block;padding:32px 0}article{margin:34px auto 0;max-width:360px}svg{width:64px}h1{margin:12px 0}nav{margin-top:16px}footer{flex-wrap:wrap}}
-</style>
-<header><a href="https://github.com/LRolinx">LRolinx ↗</a><button type="button" id="lang">English</button></header>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>支持 LRolinx</title>
+<script>
+const root = document.documentElement;
+function preference(key, fallback) {
+  try { return localStorage.getItem('lr-'+key) || fallback } catch { return fallback }
+}
+const system = matchMedia('(prefers-color-scheme: dark)');
+let mode = preference('theme','auto');
+function theme() {
+  root.dataset.theme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
+}
+theme();
+root.lang = preference('lang',navigator.language.startsWith('zh') ? 'zh-CN' : 'en');
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="https://github.com/LRolinx">
+<svg viewBox="0 0 13 12" class="heart" aria-hidden="true"><path fill="#ba5841" d="M1 2h11v5h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1z"/><path fill="#ff8664" d="M0 2h1V1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-2v1H9v1H8v1H7v1H6V9H5V8H4V7H3V6H1V5H0z"/><path fill="#fff4c3" d="M2 2h2v1H3v1H2z"/></svg>LRolinx</a>
+<div class="controls">
+<button id="lang" type="button">English</button>
+<div class="modes" role="group">
+<button data-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button data-mode="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></button>
+<button data-mode="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg></button>
+</div></div>
+</header>
 <main>
 <section>
-<svg viewBox="0 0 11 9" aria-hidden="true"><path fill="#eeb632" d="M1 1h1V0h3v1h1V0h3v1h1v1h1v2h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V2h1z"/><path fill="white" d="M2 2h2v1H3v1H2z"/></svg>
+<div class="eyebrow"><i></i> OPEN SOURCE DEV</div>
 <h1 data-zh>支持我的<br><em>开源项目</em></h1>
-<h1 data-en>Support my<br><em>open source work</em></h1>
-<p data-zh>我是 LRolinx，喜欢写桌面工具，也做游戏实验。如果我的代码帮到了你，欢迎请我喝杯咖啡。</p>
-<p data-en>I'm LRolinx. I build desktop tools and experiment with games. If my code helped you, you can buy me a coffee.</p>
+<h1 data-en>Support my<br><em>open source</em><br>projects</h1>
+<p data-zh>我是 LRolinx，喜欢写桌面工具，也做游戏实验。<br>如果我的代码帮到了你，欢迎请我喝杯咖啡。</p>
+<p data-en>I’m LRolinx. I make desktop tools and experiment with games. If my code helped you, you can buy me a coffee.</p>
 <a class="patreon" href="https://www.patreon.com/c/LRolinx">
-<span data-zh>在 Patreon 按月赞助<small>每月 1、5 或 10 美元</small></span>
-<span data-en>Support on Patreon<small>$1, $5 or $10 USD per month</small></span>
-<b aria-hidden="true">↗</b></a>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 9c0 5-4 5-8 6.6C10.6 17 10 23 6.5 23 3.5 23 2 18 2 13.2 2 5 5.8 1 12.7 1 18 1 22 4 22 9Z"/></svg>
+<span><span data-zh>在 Patreon 赞助</span><span data-en>Support on Patreon</span><small>$1 · $5 · $10 <span data-zh>/ 月</span><span data-en>/ month</span></small></span>
+<svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <nav><a href="https://github.com/LRolinx/2D-RTS">2D-RTS ↗</a><a href="https://github.com/LRolinx/ets2-head-track">ets2-head-track ↗</a></nav>
 </section>
 <article>
-<strong data-zh>微信赞赏 · Rollin</strong><strong data-en>WeChat · Rollin</strong>
-<figure><img src="wechat.png" alt="Rollin · WeChat 赞赏码"></figure>
-<small data-zh>微信扫一扫，或保存后从相册识别</small><small data-en>Scan in WeChat or select the saved image.</small>
-<a href="wechat.png" download="Rollin-WeChat.png"><span data-zh>保存赞赏码 ↓</span><span data-en>Save code ↓</span></a>
+<h2><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M17 6C14-3 0 0 0 8q0 4 4 6l-1 3 4-2 2 .3Q9 7 17 6" fill="#30bf79"/><path fill="#30bf79" d="M28 15a9 7.5 0 1 0-9 7.5l3-.5 4 2-1-3q3-2 3-6"/><path stroke="white" stroke-width="2.4" stroke-linecap="round" d="M6 6h.1m5 0h.1M16 13h.1m5 0h.1"/></svg>
+<span data-zh>微信赞赏</span><span data-en>WeChat</span><small>Rollin</small></h2>
+<button class="qr" aria-pressed="false"><img src="wechat.png" alt="Rollin · WeChat"></button>
+<p data-zh>微信扫一扫，或保存后从相册识别</p><p data-en>Scan in WeChat or use the saved image.</p>
+<a download="Rollin-WeChat.png" href="wechat.png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh>保存赞赏码</span><span data-en>Save code</span></a>
 </article>
 </main>
-<footer><span data-zh>赞助自愿，金额随意。谢谢你的支持！</span><span data-en>Any amount is welcome. Thank you!</span><a href="https://github.com/LRolinx?tab=repositories">GitHub ↗</a></footer>
+<footer><span data-zh>谢谢你的支持，赞助完全自愿。</span><span data-en>Thanks for your support. Giving is optional.</span><a href="https://github.com/LRolinx?tab=repositories">GitHub ↗</a></footer>
+<script src="scene.js"></script>
 <script>
-const toggle = document.querySelector('#lang');
-function showEnglish(en) {
-  document.documentElement.lang = en ? 'en' : 'zh-CN';
-  toggle.textContent = en ? '中文' : 'English';
-  document.title = en ? 'Sponsor LRolinx' : '支持 LRolinx';
+const langButton = document.querySelector('#lang');
+const qr = document.querySelector('.qr');
+const buttons = document.querySelectorAll('[data-mode]');
+function save(key,value) {
+  try { localStorage.setItem('lr-'+key,value) } catch {}
 }
-toggle.onclick = () => showEnglish(document.documentElement.lang !== 'en');
-showEnglish(!navigator.language.startsWith('zh'));
+function sync() {
+  const en = root.lang === 'en';
+  document.title = en ? 'Sponsor LRolinx' : '支持 LRolinx';
+  langButton.textContent = en ? '中文' : 'English';
+  document.querySelector('.modes').setAttribute('aria-label',en?'Theme':'外观');
+  buttons.forEach((b,i)=>{
+    b.title = (en?['Light','System','Dark']:['亮色','跟随系统','暗色'])[i];
+    b.setAttribute('aria-label',b.title);
+    b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  });
+  qr.title = en?'WeChat code · original brightness':'微信赞赏码 · 原始亮度';
+  qr.setAttribute('aria-label',qr.title);
+}
+function repaint(){
+  theme();
+  qr.setAttribute('aria-pressed','false');
+  qr.disabled = root.dataset.theme !== 'dark';
+  sync();
+  draw();
+}
+buttons.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;save('theme',mode);repaint()});
+langButton.onclick=()=>{root.lang=root.lang==='en'?'zh-CN':'en';save('lang',root.lang);sync()};
+qr.onclick=()=>qr.setAttribute('aria-pressed',qr.getAttribute('aria-pressed')!=='true');
+system.addEventListener('change',repaint);
+repaint();
 </script>
+</body>
 </html>
